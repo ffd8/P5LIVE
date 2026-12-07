@@ -1,5 +1,5 @@
 # P5LIVE
-v 1.9.0  
+v 1.9.1  
 cc [teddavis.org](http://teddavis.org) – 2019 - 2026  
 p5.js collaborative live-coding vj environment!
 
@@ -437,7 +437,7 @@ See `DEMOS » _HY5` + `DEMOS » _HYDRA` for additional examples.
 See [HY5](https://github.com/ffd8/hy5) for details of Hydra + p5.js.
 
 ### STRUDEL
-One can code music on the fly using [Strudel](https://strudel.cc/), which is now accessible from within P5LIVE! The workflow is similar to `// sandbox`, however we use `// strudel` as an open and close of a code block to be evaluated by Strudel. Type `strudel` + `TAB Key` to add this snippet to your code.
+One can code music on the fly using [Strudel](https://strudel.cc/), which is now accessible from within P5LIVE! The workflow is similar to `// sandbox`, however we use `// strudel` as an open and close of a code block to be evaluated by Strudel. Type `strudel` + `TAB Key` to add this snippet to your code. (manually loading v1.3.0 to avoid an issue with 1.4.0, pending...)
 
 ```js
 // strudel
