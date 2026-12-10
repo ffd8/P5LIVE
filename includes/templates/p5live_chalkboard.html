@@ -340,10 +340,11 @@
 		if(event.keyCode >= 48 && event.keyCode <= 57){
 		// hotswap drawings by #keys (1 = 0... both weird and normal)
 			let cbSel = document.getElementById('chalk-slate');
-			let cbKey = event.keyCode - 49;
-			if(cbKey < 0){
-				cbKey = 9;
-			}
+			let cbKey = event.keyCode - 48;
+			// console.log(cbKey)
+			// if(cbKey < 0){
+			// 	cbKey = 9;
+			// }
 
 			if(chalkType != 'text'){
 				cbSel.value = cbKey;
@@ -361,7 +362,7 @@
 	}
 
 	function keyPressed(){
-		let excludedKeys = [57, 16, 8, 17, 18, 91, 27, 13, 37, 38, 39, 40, 93, 9, 20, ];
+		let excludedKeys = [16, 8, 17, 18, 91, 27, 13, 37, 38, 39, 40, 93, 9, 20, ];
 		if(chalkType == 'text'){
 			if(!excludedKeys.includes(keyCode)){
 				txt += key
