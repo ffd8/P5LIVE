@@ -774,8 +774,8 @@ function println(msg){
 		// 'use strict' // *** was for ace?
 
 		/* INIT */
-		let currentVersion = '1.9.0';
-		let currentRevision = 63;
+		let currentVersion = '1.9.1';
+		let currentRevision = 65;
 		let developBranch = false;
 		let p5Version = 1 // default is 1.0+
 
@@ -1099,7 +1099,7 @@ function println(msg){
 		cocodingFirstTime = false, cocodingShowMic = false, cocodingUnload = false,
 		cocodingRecompile = false,
 		changelog = {show:false, revision:0, version:0},
-		recoding, exhibitMode = false, useP5 = true, useP5Sound = true, cloningDemo = false, demoActive = false
+		recoding, exhibitMode = false, visualsMode = true, useP5 = true, useP5Sound = true, cloningDemo = false, demoActive = false
 		;
 
 		var chalkboardVisible = false, chalkboardInit = false,
@@ -1605,8 +1605,8 @@ function println(msg){
 				'parts': {base: 'https://cdn.jsdelivr.net/npm/p5@', file: '/lib/p5.min.js'}
 			},
 			p5sound:{
-				'local':p5l.version == 2 ? 'https://cdn.jsdelivr.net/npm/p5.sound@0.4.1/dist/p5.sound.min.js':'includes/p5/addons/p5.sound.min.js',
-				'remote':p5l.version == 2 ? 'https://cdn.jsdelivr.net/npm/p5.sound@0.4.1/dist/p5.sound.min.js':'https://cdn.jsdelivr.net/gh/processing/p5.js-sound/lib/p5.sound.min.js', // *** temp fix for safari!
+				'local':p5l.version == 2 ? 'https://cdn.jsdelivr.net/npm/p5.sound@latest/dist/p5.sound.min.js':'includes/p5/addons/p5.sound.min.js',
+				'remote':p5l.version == 2 ? 'https://cdn.jsdelivr.net/npm/p5.sound@latest/dist/p5.sound.min.js':'https://cdn.jsdelivr.net/gh/processing/p5.js-sound/lib/p5.sound.min.js', // *** temp fix for safari!
 			}
 		};
 		includeScripts.p5sound.path = includeScripts.p5sound.remote
@@ -3116,6 +3116,10 @@ function println(msg){
 
 			if(checkParam('exhibit') && boolParam('exhibit')){
 				exhibitMode = true
+			}
+
+			if(checkParam('visuals') && !boolParam('visuals')){
+				visualsMode = false
 			}
 
 			if((checkParam('background') && !boolParam('background')) || 
@@ -6643,7 +6647,7 @@ function println(msg){
 				<html>
 				<head>
 					<title>strudel-web</title>
-					<script src="https://unpkg.com/@strudel/web@1"><\/script>
+					<script src="https://unpkg.com/@strudel/web@1.3.0/dist/index.js"><\/script>
 					<!-- <script src="http://localhost:5055/index.js?5"><\/script> -->
 					<style type="text/css">
 						canvas{
@@ -6917,6 +6921,10 @@ function println(msg){
 
 		// new technique to avoid accessing p5live_sketch.html sooo many times!
 		function buildSketch(opts = {}){
+			if(!visualsMode){
+				return false
+			}
+
 			// console.log(opts)
 			let force = undefined
 			if(opts.hasOwnProperty('force')){
